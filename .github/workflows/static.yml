@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout # Descarga el código del repo en el runner
         uses: actions/checkout@v4
+        with:
+          ref: main # Evita intentar descargar un SHA antiguo o desincronizado en ejecuciones manuales
 
       - name: Setup Pages # Prepara la configuración de GitHub Pages (URL base, artefactos, etc.)
         uses: actions/configure-pages@v5

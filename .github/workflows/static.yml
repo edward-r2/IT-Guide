@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest # Máquina virtual Linux donde se ejecutan los pasos
     steps:
       - name: Checkout # Descarga el código del repo en el runner
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main # Evita intentar descargar un SHA antiguo o desincronizado en ejecuciones manuales
 

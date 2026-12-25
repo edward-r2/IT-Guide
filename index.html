@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Europea para Desarrolladores .NET (2026 — Recalibrada)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js"></script>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER / HERO -->
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold tracking-wide uppercase mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Todos los mercados recalibrados (2026)
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Guía Europea para Desarrolladores <span class="text-emerald-400">.NET</span> <span class="text-slate-300 font-bold">(2026 — Recalibrada)</span>
+          </h1>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+            Comparativa interactiva de salarios brutos recalibrados (sin recorte plano), carga fiscal efectiva, alquiler en centro urbano, nivel de inglés (EF EPI 2026) y capacidad real de ahorro anual en los 8 principales hubs de Europa.
+          </p>
+        </div>
+
+        <!-- Mini Legend / Quick Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 shrink-0">
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl px-4 py-3">
+            <div class="text-xs text-slate-400 font-medium">Mercados</div>
+            <div class="text-xl font-bold text-white mt-0.5">8 países</div>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl px-4 py-3">
+            <div class="text-xs text-slate-400 font-medium">Mejor Ahorro</div>
+            <div class="text-xl font-bold text-emerald-400 mt-0.5" id="heroTopSaving">—</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-slate-800/80 border border-slate-700/80 rounded-xl px-4 py-3">
+            <div class="text-xs text-slate-400 font-medium">Perfil Activo</div>
+            <div class="text-sm font-bold text-amber-400 mt-1" id="heroActiveProfile">Mid · Ahorro moderado / pet-friendly</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY CONTROLS BAR -->
+  <section class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Experience Selector -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">Experiencia:</span>
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Selector de experiencia">
+            <button type="button" data-exp="junior" class="exp-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 transition-all">
+              Junior <span class="hidden sm:inline font-normal opacity-80">(0–3 años)</span>
+            </button>
+            <button type="button" data-exp="mid" class="exp-btn pill-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              Mid <span class="hidden sm:inline font-normal opacity-80">(3–5 años)</span>
+            </button>
+            <button type="button" data-exp="senior" class="exp-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 transition-all">
+              Senior <span class="hidden sm:inline font-normal opacity-80">(5+ años)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Housing / Lifestyle Selector & Audit Toggle -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">Vivienda:</span>
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Selector de vivienda">
+              <button type="button" data-housing="moderate" class="housing-btn pill-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+                Ahorro moderado / pet-friendly
+              </button>
+              <button type="button" data-housing="solo" class="housing-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 transition-all">
+                Piso 1 hab centro
+              </button>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 cursor-pointer hover:bg-slate-100 transition-colors">
+            <input type="checkbox" id="rawRefToggle" class="rounded border-slate-300 text-slate-900 focus:ring-slate-900" />
+            <span>Ver referencia previa sin calibrar</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 flex-1 w-full">
+
+    <!-- KPI SUMMARY CARDS -->
+    <section aria-label="Resumen ejecutivo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Salario Bruto Medio</span>
+          <span class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700">€</span>
+        </div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-2" id="kpiAvgGross">—</div>
+        <div class="text-xs text-slate-500 mt-1">Media entre los 8 mercados</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mayor Salario Neto</span>
+          <span class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">↑</span>
+        </div>
+        <div class="text-2xl font-extrabold text-emerald-600 mt-2" id="kpiTopNet">—</div>
+        <div class="text-xs text-slate-500 mt-1" id="kpiTopNetCountry">—</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Mayor Ahorro Anual</span>
+          <span class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600">★</span>
+        </div>
+        <div class="text-2xl font-extrabold text-amber-600 mt-2" id="kpiTopSaving">—</div>
+        <div class="text-xs text-slate-500 mt-1" id="kpiTopSavingCountry">—</div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Alquiler Más Bajo</span>
+          <span class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">⌂</span>
+        </div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-2" id="kpiLowRent">845 €/mes</div>
+        <div class="text-xs text-slate-500 mt-1">Polonia (Varsovia) · 1 hab centro</div>
+      </div>
+    </section>
+
+    <!-- CHARTS ROW -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Chart 1: Horizontal Stacked/Grouped Bar Chart -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Bruto vs. Neto vs. Ahorro Anual Estimado</h2>
+            <p class="text-xs text-slate-500 mt-0.5">En euros anuales (€/año). Incluye impuesto efectivo aprox. y coste de vivienda seleccionado.</p>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium shrink-0">
+            Ordenado por Ahorro
+          </span>
+        </div>
+        <div class="chart-container h-[380px] sm:h-[420px]">
+          <canvas id="salaryChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Bubble / Scatter Chart -->
+      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col">
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-slate-900">Neto vs. Alquiler e Inglés (EF EPI 2026)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Eje X: Alquiler 1 hab centro (€/mes) · Eje Y: Neto (€/año) · Burbuja: nivel de inglés.</p>
+        </div>
+        <div class="chart-container h-[340px] sm:h-[380px]">
+          <canvas id="scatterChart"></canvas>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3 text-xs text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Nativo</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Muy alto (600+)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Alto (550–599)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Moderado (&lt;550)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTRY CARDS GRID -->
+    <section aria-label="Tarjetas por país">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Radiografía por Mercado</h2>
+          <p class="text-sm text-slate-500">Haz clic en cualquier país para ver pros, contras, notas de mercado .NET y fuentes.</p>
+        </div>
+        <span class="text-xs text-slate-500" id="housingFormulaHint">Gasto básico estimado + alquiler completo 1 hab centro</span>
+      </div>
+      <div id="countryCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SORTABLE TABLE -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Tabla Comparativa Interactiva</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Pulsa en cualquier cabecera para ordenar o filtra por búsqueda, idioma o pertenencia a la UE.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar país o ciudad..."
+            class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 w-full sm:w-48"
+          />
+          <select
+            id="euFilter"
+            class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+          >
+            <option value="all">UE / No-UE: Todos</option>
+            <option value="ue">Solo UE</option>
+            <option value="no-ue">No-UE (Suiza / UK)</option>
+          </select>
+          <select
+            id="langFilter"
+            class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
+          >
+            <option value="all">Inglés: Todos</option>
+            <option value="nativo">Idioma nativo</option>
+            <option value="muy-alto">Muy alto (600+)</option>
+            <option value="alto">Alto (550–599)</option>
+            <option value="moderado">Moderado (&lt;550)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[780px]">
+          <thead class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none" data-sort="name">País / Hub <span class="sort-ind"></span></th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-right" data-sort="gross">Bruto (€/año) <span class="sort-ind"></span></th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-right" data-sort="tax">Impuesto <span class="sort-ind"></span></th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-right" data-sort="net">Neto Est. <span class="sort-ind"></span></th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-right" data-sort="rent">Alquiler 1h <span class="sort-ind"></span></th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-center" data-sort="epiScore">EF EPI 2026 <span class="sort-ind"></span></th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-right" data-sort="saving">Ahorro Est. <span class="sort-ind"></span></th>
+              <th class="py-3.5 px-4 text-center">UE</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100 text-sm">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY FOOTER NOTE -->
+    <footer class="bg-slate-900 text-slate-300 rounded-2xl p-6 sm:p-8 border border-slate-800">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7">
+          <h3 class="text-white font-bold text-base mb-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Nota metodológica y transparencia de fuentes
+          </h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-slate-400">
+            Esta infografía combina dos tipos de fuentes con naturalezas distintas: por un lado, <strong class="text-slate-200">informes y encuestas de referencia</strong> (Randstad Research 2027, EPA T3 2026 y EF English Proficiency Index 2026); por otro, <strong class="text-slate-200">agregadores de compensación y reclutadoras de mercado</strong> (Levels.fyi, Ravio, Morgan McKinley y referencias de ecosistema como Work in Lithuania). Los agregadores suelen reflejar compensación total (TC: base + bonus + equity) en empresas tecnológicas o multinacionales con sesgo al alza frente a pymes locales.
+          </p>
+          <p class="text-xs sm:text-sm leading-relaxed text-emerald-200/90 mt-3 bg-emerald-500/10 border border-emerald-400/30 rounded-xl p-3">
+            <strong>Recalibración 2026 completada (sin multiplicador -23%):</strong> Todos los mercados utilizan bandas brutas anuales en EUR recalibradas a la realidad de ofertas .NET en 2026. El interruptor <em>"Ver referencia previa sin calibrar"</em> muestra exclusivamente para auditoría las medianas/TC previas antes de la recalibración.
+          </p>
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+            <strong class="text-slate-200">Supuestos del cálculo de ahorro:</strong> El neto se obtiene aplicando el factor neto efectivo (<code>effNet</code>) indicado por país. En modo <em>"Piso 1 hab centro"</em> se descuenta el 100% del alquiler mensual indicado × 12 más gastos básicos estimados. En modo <em>"Ahorro moderado / pet-friendly"</em> se asume un coste de vivienda ajustado (72% del alquiler de centro, p. ej. zonas conectadas aptas para mascotas) y gastos contenidos (82% del gasto básico).
+          </p>
+        </div>
+        <div class="lg:col-span-5 bg-slate-800/70 rounded-xl p-4 border border-slate-700/70">
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">Fuentes citadas (2026)</div>
+          <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+            <li><strong>España (recalibrada):</strong> Talent.com .NET ES, Tecnoempleo, ON3 Works, Globental · Randstad/EPA contexto</li>
+            <li><strong>Irlanda:</strong> Morgan McKinley (.NET Dublín) · Levels.fyi</li>
+            <li><strong>Países Bajos:</strong> Ravio P3 · Levels.fyi · EF EPI 2026</li>
+            <li><strong>Alemania:</strong> Ravio P3 · Levels.fyi · Blue Card IT 2026</li>
+            <li><strong>Suiza:</strong> Levels.fyi (CHF→EUR aprox.) · EF EPI 2026</li>
+            <li><strong>Reino Unido:</strong> Ravio P3 · Levels.fyi (GBP→EUR aprox.)</li>
+            <li><strong>Austria y Polonia:</strong> Levels.fyi · EF EPI 2026</li>
+            <li><strong>Contexto regional:</strong> Work in Lithuania</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-6 pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
+        <span>Guía Europea para Desarrolladores .NET (2026) · Dashboard estático para GitHub Pages</span>
+        <span>Todos los importes se muestran en EUR equivalentes estimados</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- DETAIL MODAL / SIDE PANEL -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-stretch justify-end bg-slate-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="fixed inset-0" id="modalBackdrop"></div>
+    <div class="modal-panel relative z-10 w-full max-w-lg bg-white h-full overflow-y-auto shadow-2xl flex flex-col">
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-slate-900 text-white px-6 py-5 flex items-start justify-between border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="modalFlag" class="text-2xl"></span>
+            <h2 id="modalTitle" class="text-xl font-bold">—</h2>
+          </div>
+          <p id="modalHub" class="text-xs text-slate-400 mt-1">—</p>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" aria-label="Cerrar detalle">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-6 flex-1" id="modalBody">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

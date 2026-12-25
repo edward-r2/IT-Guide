@@ -1,37 +1,35 @@
-name: Deploy Static Pages
+name: Deploy Static Pages # Nombre visible del workflow en la pestaña Actions de GitHub
 
 on:
-  push:
-    branches: ["main"]
-  workflow_dispatch:
+  workflow_dispatch: # Solo se ejecuta cuando tú lo activas manualmente desde Actions (no en push/merge a main)
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: read # Permite leer el código del repositorio (necesario para checkout)
+  pages: write # Permite publicar despliegues en GitHub Pages
+  id-token: write # Genera un token OIDC para autenticar el despliegue de forma segura sin secretos
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: "pages" # Agrupa despliegues de Pages para que no pisen unos a otros
+  cancel-in-progress: true # Cancela un despliegue anterior si llega uno más reciente (evita colas viejas/rotas)
 
 jobs:
   deploy:
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+      name: github-pages # Entorno protegido/configurado para GitHub Pages en el repo
+      url: ${{ steps.deployment.outputs.page_url }} # Expone la URL final de la web en la interfaz de Actions
+    runs-on: ubuntu-latest # Máquina virtual Linux donde se ejecutan los pasos
     steps:
-      - name: Checkout
+      - name: Checkout # Descarga el código del repo en el runner
         uses: actions/checkout@v4
 
-      - name: Setup Pages
+      - name: Setup Pages # Prepara la configuración de GitHub Pages (URL base, artefactos, etc.)
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload artifact # Empaqueta los archivos de la web para enviárselos a Pages
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '.' # Sube todo el directorio raíz del repo (si usas carpeta build/dist, cámbiala aquí)
 
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - name: Deploy to GitHub Pages # Publica el artefacto subido en la web de GitHub Pages
+        id: deployment # ID necesario para leer outputs.page_url arriba
         uses: actions/deploy-pages@v5

@@ -69,7 +69,7 @@
           'Alta demanda en banca, seguros y plataformas críticas .NET.'
         ],
         cons: [
-          'Alquiler y servicios muy elevados; vivienda pet-friendly exige filtro estricto.',
+          'Alquiler y servicios muy elevados; exige una búsqueda estricta de vivienda.',
           'Fuera de la UE (permiso de trabajo/residencia requerido).',
           'Idioma local (alemán/francés) ventajoso fuera de hubs internacionales.'
         ],
@@ -128,7 +128,7 @@
         ],
         cons: [
           'Alquiler alto (2.150 €/mes) que reduce el margen de ahorro.',
-          'Oferta limitada y competitiva para alquiler con mascotas.',
+          'Oferta limitada y competitiva en alquileres de la zona centro.',
           'Clima húmedo y variable.'
         ],
         sources: 'Recalibración 2026 (Morgan McKinley Dublín .NET contrastado con mercado).'
@@ -318,7 +318,7 @@
       const sortedBySaving = [...enriched].sort((a, b) => b.saving - a.saving);
 
       const expText = currentExp === 'junior' ? 'Junior' : currentExp === 'mid' ? 'Mid' : 'Senior';
-      const housingText = currentHousing === 'solo' ? '1 hab centro' : 'Ahorro moderado / pet-friendly';
+      const housingText = currentHousing === 'solo' ? '1 hab centro' : 'Ahorrador / piso a las afueras';
       document.getElementById('heroActiveProfile').textContent = `${expText} · ${housingText}`;
       document.getElementById('heroTopSaving').textContent = fmtEur(sortedBySaving[0].saving);
 
@@ -335,7 +335,7 @@
       document.getElementById('housingFormulaHint').textContent =
         currentHousing === 'solo'
           ? 'Cálculo: Neto − (Alquiler 100% × 12) − Gastos básicos'
-          : 'Cálculo: Neto − (Alquiler 72% × 12 · pet-friendly) − Gastos reducidos (82%)';
+          : 'Cálculo: Neto − (Alquiler 72% × 12 · afueras) − Gastos reducidos (82%)';
 
       renderSalaryChart(sortedBySaving);
       renderScatterChart(enriched);
@@ -680,7 +680,7 @@
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
             <div class="text-xs text-emerald-700">Ahorro Anual Est.</div>
             <div class="text-lg font-extrabold ${savingColor} mt-0.5">${fmtEur(c.saving)}</div>
-            <div class="text-[11px] text-emerald-700/80 mt-0.5">${currentHousing === 'solo' ? '1 hab centro' : 'Ahorro moderado / pet-friendly'}</div>
+            <div class="text-[11px] text-emerald-700/80 mt-0.5">${currentHousing === 'solo' ? '1 hab centro' : 'Ahorrador / piso a las afueras'}</div>
           </div>
         </div>
 

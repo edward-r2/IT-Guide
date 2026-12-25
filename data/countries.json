@@ -1,0 +1,278 @@
+{
+  "metadata": {
+    "calibrationYear": 2026,
+    "epiYear": 2026,
+    "currency": "EUR",
+    "housingProfiles": {
+      "moderate": {
+        "label": "Ahorrador / piso a las afueras",
+        "shortLabel": "Ahorrador / piso a las afueras",
+        "rentFactor": 0.72,
+        "basicFactor": 0.82,
+        "locationHint": "afueras",
+        "basicExpenseLabel": "Gastos reducidos"
+      },
+      "solo": {
+        "label": "Piso 1 hab centro",
+        "shortLabel": "1 hab centro",
+        "rentFactor": 1,
+        "basicFactor": 1,
+        "locationHint": "",
+        "basicExpenseLabel": "Gastos básicos"
+      }
+    },
+    "methodology": {
+      "overview": "Esta infografía combina dos tipos de fuentes con naturalezas distintas: por un lado, informes y encuestas de referencia (Randstad Research 2027, EPA T3 2026 y EF English Proficiency Index 2026); por otro, agregadores de compensación y reclutadoras de mercado (Levels.fyi, Ravio, Morgan McKinley y referencias de ecosistema como Work in Lithuania). Los agregadores suelen reflejar compensación total (TC: base + bonus + equity) en empresas tecnológicas o multinacionales con sesgo al alza frente a pymes locales.",
+      "calibration": "Todos los mercados utilizan bandas brutas anuales en EUR recalibradas a la realidad de ofertas .NET en 2026. El interruptor «Ver referencia previa sin calibrar» muestra exclusivamente para auditoría las medianas/TC previas antes de la recalibración.",
+      "savings": {
+        "net": "El neto se obtiene aplicando el factor neto efectivo (effNet) indicado por país.",
+        "centerHousing": "se descuenta el alquiler mensual indicado × 12 y los gastos básicos estimados.",
+        "moderateHousing": "se asume un coste de vivienda ajustado y gastos contenidos."
+      }
+    },
+    "generalSources": [
+      { "label": "España (recalibrada):", "text": "Talent.com .NET ES, Tecnoempleo, ON3 Works, Globental · Randstad/EPA contexto" },
+      { "label": "Irlanda:", "text": "Morgan McKinley (.NET Dublín) · Levels.fyi" },
+      { "label": "Países Bajos:", "text": "Ravio P3 · Levels.fyi · EF EPI 2026" },
+      { "label": "Alemania:", "text": "Ravio P3 · Levels.fyi · Blue Card IT 2026" },
+      { "label": "Suiza:", "text": "Levels.fyi (CHF→EUR aprox.) · EF EPI 2026" },
+      { "label": "Reino Unido:", "text": "Ravio P3 · Levels.fyi (GBP→EUR aprox.)" },
+      { "label": "Austria y Polonia:", "text": "Levels.fyi · EF EPI 2026" },
+      { "label": "Contexto regional:", "text": "Work in Lithuania" }
+    ]
+  },
+  "countries": [
+    {
+      "id": "es",
+      "name": "España",
+      "flag": "🇪🇸",
+      "hubs": "Madrid / Barcelona",
+      "isEU": true,
+      "salaries": { "junior": 25000, "mid": 36500, "senior": 52500 },
+      "rawSalaries": { "junior": 33500, "mid": 50500, "senior": 72000 },
+      "salaryLabel": { "junior": "22–28k €", "mid": "32–41k €", "senior": "46–59k €" },
+      "rent": 1250,
+      "basicMonthly": 720,
+      "effNet": 0.73,
+      "taxNote": "~27% retención/SS aprox. (neto ×0.73)",
+      "epiScore": 539,
+      "epiLabel": "539 (Moderado)",
+      "epiCategory": "moderado",
+      "note": "Mercado local competitivo en remoto; brecha marcada frente a hubs del norte.",
+      "pros": [
+        "Excelente clima, calidad de vida y coste moderado fuera del centro.",
+        "Fácil acceso a equipos remotos y sin barrera idiomática para hispanohablantes.",
+        "Buen encaje para perfiles que priorizan entorno social y estabilidad."
+      ],
+      "cons": [
+        "Bandas locales contenidas frente a Suiza, Irlanda o Reino Unido.",
+        "El alquiler en Madrid/Barcelona sigue pesando en perfiles Junior/Mid.",
+        "Menor presencia de compensación en equity en pymes locales."
+      ],
+      "sources": "Recalibración 2026 (Randstad Research 2027 contrastado con ofertas locales .NET) · EPA T3 2026."
+    },
+    {
+      "id": "ch",
+      "name": "Suiza",
+      "flag": "🇨🇭",
+      "hubs": "Zúrich / Berna",
+      "isEU": false,
+      "salaries": { "junior": 82000, "mid": 98000, "senior": 118000 },
+      "rawSalaries": { "junior": 90000, "mid": 115000, "senior": 150000 },
+      "salaryLabel": { "junior": "75–89k €", "mid": "90–106k €", "senior": "108–128k €" },
+      "rent": 2500,
+      "basicMonthly": 1150,
+      "effNet": 0.78,
+      "taxNote": "~22% impuesto efectivo aprox. (neto ×0.78)",
+      "epiScore": 557,
+      "epiLabel": "557 (Alto)",
+      "epiCategory": "alto",
+      "note": "Líder en ahorro neto absoluto incluso tras calibrar TC inflados.",
+      "pros": [
+        "Mayor capacidad de ahorro anual en todos los tramos de experiencia.",
+        "Fiscalidad muy favorable y estabilidad institucional.",
+        "Alta demanda en banca, seguros y plataformas críticas .NET."
+      ],
+      "cons": [
+        "Alquiler y servicios muy elevados; exige una búsqueda estricta de vivienda.",
+        "Fuera de la UE (permiso de trabajo/residencia requerido).",
+        "Idioma local (alemán/francés) ventajoso fuera de hubs internacionales."
+      ],
+      "sources": "Recalibración 2026 (Levels.fyi base/TC ajustado a bandas reales CHF→EUR)."
+    },
+    {
+      "id": "de",
+      "name": "Alemania",
+      "flag": "🇩🇪",
+      "hubs": "Berlín",
+      "isEU": true,
+      "salaries": { "junior": 43000, "mid": 62000, "senior": 82000 },
+      "rawSalaries": { "junior": 56000, "mid": 74100, "senior": 88000 },
+      "salaryLabel": { "junior": "39–47k €", "mid": "56–68k €", "senior": "74–90k €" },
+      "rent": 1150,
+      "basicMonthly": 900,
+      "effNet": 0.62,
+      "taxNote": "~38% impuesto/SS aprox. (neto ×0.62)",
+      "epiScore": 611,
+      "epiLabel": "611 (Muy alto, #4)",
+      "epiCategory": "muy-alto",
+      "note": "Equilibrio sólido entre alquiler contenido y tejido industrial/enterprise.",
+      "pros": [
+        "Alquiler de referencia (1.150 €/mes) mucho más manejable que Dublín o Londres.",
+        "Ecosistema amplio en automoción, SaaS B2B y arquitectura .NET.",
+        "Buen nivel de inglés en Berlín y marcos de movilidad UE."
+      ],
+      "cons": [
+        "Cuña fiscal y cotizaciones altas para solteros (neto ~62%).",
+        "Procesos de contratación y trámites administrativos lentos.",
+        "Mayor competencia en alemán para puestos fuera de startups."
+      ],
+      "sources": "Recalibración 2026 (Ravio P3 / mercado Berlín .NET) · EF EPI 2026."
+    },
+    {
+      "id": "ie",
+      "name": "Irlanda",
+      "flag": "🇮🇪",
+      "hubs": "Dublín",
+      "isEU": true,
+      "salaries": { "junior": 48000, "mid": 65000, "senior": 86000 },
+      "rawSalaries": { "junior": 52000, "mid": 65000, "senior": 83500 },
+      "salaryLabel": { "junior": "44–52k €", "mid": "58–72k €", "senior": "77–95k €" },
+      "rent": 2150,
+      "basicMonthly": 1000,
+      "effNet": 0.67,
+      "taxNote": "~33% impuesto/USC/PRSI aprox. (neto ×0.67)",
+      "epiScore": 680,
+      "epiLabel": "Idioma nativo",
+      "epiCategory": "nativo",
+      "note": "Inglés nativo y multinacionales, pero vivienda muy tensionada.",
+      "pros": [
+        "Sin barrera de idioma y fuerte presencia de sedes EMEA.",
+        "Bandas estables en servicios financieros y cloud .NET.",
+        "Acceso directo dentro de la UE."
+      ],
+      "cons": [
+        "Alquiler alto (2.150 €/mes) que reduce el margen de ahorro.",
+        "Oferta limitada y competitiva en alquileres de la zona centro.",
+        "Clima húmedo y variable."
+      ],
+      "sources": "Recalibración 2026 (Morgan McKinley Dublín .NET contrastado con mercado)."
+    },
+    {
+      "id": "nl",
+      "name": "Países Bajos",
+      "flag": "🇳🇱",
+      "hubs": "Ámsterdam",
+      "isEU": true,
+      "salaries": { "junior": 46000, "mid": 65000, "senior": 85000 },
+      "rawSalaries": { "junior": 54000, "mid": 73200, "senior": 97500 },
+      "salaryLabel": { "junior": "42–50k €", "mid": "59–71k €", "senior": "77–93k €" },
+      "rent": 2250,
+      "basicMonthly": 960,
+      "effNet": 0.66,
+      "taxNote": "~34% impuesto/SS aprox. (neto ×0.66)",
+      "epiScore": 609,
+      "epiLabel": "609 (Muy alto, #5)",
+      "epiCategory": "muy-alto",
+      "note": "Cultura internacional y conciliación; vivienda como principal cuello de botella.",
+      "pros": [
+        "Inglés excelente y entorno laboral muy internacional.",
+        "Fuerte demanda en fintech, logística y comercio electrónico.",
+        "Buena conectividad ferroviaria y ciclista."
+      ],
+      "cons": [
+        "Alquiler elevado (2.250 €/mes) que comprime el ahorro neto.",
+        "Cambios regulatorios en incentivos fiscales para expatriados.",
+        "Difícil acceso a vivienda en Ámsterdam."
+      ],
+      "sources": "Recalibración 2026 (Ravio P3 / mercado Ámsterdam .NET) · EF EPI 2026."
+    },
+    {
+      "id": "at",
+      "name": "Austria",
+      "flag": "🇦🇹",
+      "hubs": "Viena",
+      "isEU": true,
+      "salaries": { "junior": 40000, "mid": 58000, "senior": 76000 },
+      "rawSalaries": { "junior": 48000, "mid": 64000, "senior": 74000 },
+      "salaryLabel": { "junior": "36–44k €", "mid": "52–64k €", "senior": "69–83k €" },
+      "rent": 1100,
+      "basicMonthly": 820,
+      "effNet": 0.64,
+      "taxNote": "~36% impuesto/SS aprox. (neto ×0.64)",
+      "epiScore": 613,
+      "epiLabel": "613 (Muy alto, #2)",
+      "epiCategory": "muy-alto",
+      "note": "Coste de vivienda contenido y gran calidad urbana en Viena.",
+      "pros": [
+        "Alquiler de 1.100 €/mes con excelente transporte y parques.",
+        "Nivel de inglés muy alto y estabilidad social.",
+        "Buena relación ahorro/bienestar para perfiles Mid y Senior."
+      ],
+      "cons": [
+        "Volumen de vacantes .NET menor que en Alemania o Reino Unido.",
+        "Fiscalidad progresiva exigente en tramos superiores.",
+        "Alemán útil para sectores públicos o tradicionales."
+      ],
+      "sources": "Recalibración 2026 (mercado Viena .NET) · EF EPI 2026."
+    },
+    {
+      "id": "uk",
+      "name": "Reino Unido",
+      "flag": "🇬🇧",
+      "hubs": "Londres",
+      "isEU": false,
+      "salaries": { "junior": 46000, "mid": 68000, "senior": 92000 },
+      "rawSalaries": { "junior": 58000, "mid": 83000, "senior": 114000 },
+      "salaryLabel": { "junior": "42–50k €", "mid": "61–75k €", "senior": "83–101k €" },
+      "rent": 2550,
+      "basicMonthly": 1020,
+      "effNet": 0.69,
+      "taxNote": "~31% impuesto/NI aprox. (neto ×0.69)",
+      "epiScore": 680,
+      "epiLabel": "Idioma nativo",
+      "epiCategory": "nativo",
+      "note": "Profundidad de mercado .NET altísima, pero vivienda y visado penalizan.",
+      "pros": [
+        "Mayor profundidad de ofertas .NET en banca, seguros y consultoría.",
+        "Inglés nativo y techos salariales altos en Senior.",
+        "Ecosistema de producto muy maduro."
+      ],
+      "cons": [
+        "Alquiler muy alto (2.550 €/mes) en Londres.",
+        "Fuera de la UE: requisitos de patrocinio/visado.",
+        "Coste de desplazamientos diarios elevado."
+      ],
+      "sources": "Recalibración 2026 (Ravio P3 / mercado Londres GBP→EUR)."
+    },
+    {
+      "id": "pl",
+      "name": "Polonia",
+      "flag": "🇵🇱",
+      "hubs": "Varsovia",
+      "isEU": true,
+      "salaries": { "junior": 21000, "mid": 36000, "senior": 52000 },
+      "rawSalaries": { "junior": 34000, "mid": 52000, "senior": 64500 },
+      "salaryLabel": { "junior": "18–24k €", "mid": "32–40k €", "senior": "46–58k €" },
+      "rent": 845,
+      "basicMonthly": 640,
+      "effNet": 0.68,
+      "taxNote": "~32% ref. mixta / B2B variable (neto ×0.68)",
+      "epiScore": 587,
+      "epiLabel": "587 (Alto)",
+      "epiCategory": "alto",
+      "note": "Alquiler más bajo del panel; fuerte arbitraje en modelos remotos/B2B.",
+      "pros": [
+        "Alquiler más bajo (845 €/mes) y gastos básicos contenidos.",
+        "Gran cantera de ingeniería y centros de servicios compartidos.",
+        "Buen potencial de ahorro si se captura compensación internacional."
+      ],
+      "cons": [
+        "Salarios locales moderados en tramos Junior y Mid.",
+        "Diferencias notables entre contrato laboral y B2B.",
+        "Clima invernal severo."
+      ],
+      "sources": "Recalibración 2026 (mercado Varsovia .NET PLN→EUR) · EF EPI 2026."
+    }
+  ]
+}

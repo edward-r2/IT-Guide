@@ -208,7 +208,7 @@
       const ctx = document.getElementById('scatterChart').getContext('2d');
       const points = data.map(c => ({
         x: c.rent,
-        y: c.net,
+        y: Math.round(c.net / 12),
         r: Math.max(9, Math.round((c.epiScore - 480) / 11)),
         country: c
       }));
@@ -252,7 +252,7 @@
                 label: (item) => {
                   const c = item.raw.country;
                   return [
-                    ` Neto est.: ${fmtEur(c.net)}/año`,
+                    ` Neto mensual est.: ${fmtEur(item.raw.y)}/mes`,
                     ` Alquiler 1h centro: ${fmtEur(c.rent)}/mes`,
                     ` Inglés (EF EPI): ${c.epiLabel}`,
                     ` Ahorro est.: ${fmtEur(c.saving)}/año`
@@ -280,14 +280,14 @@
             y: {
               title: {
                 display: true,
-                text: 'Salario Neto Est. (€/año)',
+                text: 'Salario Neto Mensual Est. (€/mes)',
                 color: '#475569',
                 font: { family: 'Inter', size: 11, weight: '600' }
               },
               grid: { color: '#e2e8f0' },
               ticks: {
                 color: '#64748b',
-                callback: (v) => `${Math.round(v / 1000)}k €`
+                callback: (v) => fmtEur(v)
               }
             }
           }

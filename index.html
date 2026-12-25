@@ -24,13 +24,13 @@
         <div class="max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold tracking-wide uppercase mb-4">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            Todos los mercados recalibrados (2026)
+            Todos los mercados recalibrados (<span id="calibrationBadgeYear">—</span>)
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            Guía Europea para Desarrolladores <span class="text-emerald-400">.NET</span> <span class="text-slate-300 font-bold">(2026 — Recalibrada)</span>
+            Guía Europea para Desarrolladores <span class="text-emerald-400">.NET</span> <span class="text-slate-300 font-bold">(<span id="headingCalibrationYear">—</span> — Recalibrada)</span>
           </h1>
           <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Comparativa interactiva de salarios brutos recalibrados (sin recorte plano), carga fiscal efectiva, alquiler en centro urbano, nivel de inglés (EF EPI 2026) y capacidad real de ahorro anual en los 8 principales hubs de Europa.
+            Comparativa interactiva de salarios brutos recalibrados (sin recorte plano), carga fiscal efectiva, alquiler en centro urbano, nivel de inglés (EF EPI <span id="heroEpiYear">—</span>) y capacidad real de ahorro anual en los <span id="heroMarketCount">—</span> principales hubs de Europa.
           </p>
         </div>
 
@@ -38,7 +38,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 shrink-0">
           <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl px-4 py-3">
             <div class="text-xs text-slate-400 font-medium">Mercados</div>
-            <div class="text-xl font-bold text-white mt-0.5">8 países</div>
+            <div class="text-xl font-bold text-white mt-0.5" id="marketCount">— países</div>
           </div>
           <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl px-4 py-3">
             <div class="text-xs text-slate-400 font-medium">Mejor Ahorro</div>
@@ -46,7 +46,7 @@
           </div>
           <div class="col-span-2 sm:col-span-1 bg-slate-800/80 border border-slate-700/80 rounded-xl px-4 py-3">
             <div class="text-xs text-slate-400 font-medium">Perfil Activo</div>
-            <div class="text-sm font-bold text-amber-400 mt-1" id="heroActiveProfile">Mid · Ahorrador / piso a las afueras</div>
+            <div class="text-sm font-bold text-amber-400 mt-1" id="heroActiveProfile">Mid · —</div>
           </div>
         </div>
       </div>
@@ -107,7 +107,7 @@
           <span class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700">€</span>
         </div>
         <div class="text-2xl font-extrabold text-slate-900 mt-2" id="kpiAvgGross">—</div>
-        <div class="text-xs text-slate-500 mt-1">Media entre los 8 mercados</div>
+        <div class="text-xs text-slate-500 mt-1">Media entre los <span id="averageMarketCount">—</span> mercados</div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
@@ -133,8 +133,8 @@
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Alquiler Más Bajo</span>
           <span class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">⌂</span>
         </div>
-        <div class="text-2xl font-extrabold text-slate-900 mt-2" id="kpiLowRent">845 €/mes</div>
-        <div class="text-xs text-slate-500 mt-1">Polonia (Varsovia) · 1 hab centro</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-2" id="kpiLowRent">—</div>
+        <div class="text-xs text-slate-500 mt-1" id="kpiLowRentCountry">—</div>
       </div>
     </section>
 
@@ -159,7 +159,7 @@
       <!-- Chart 2: Bubble / Scatter Chart -->
       <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col">
         <div class="mb-4">
-          <h2 class="text-lg font-bold text-slate-900">Neto vs. Alquiler e Inglés (EF EPI 2026)</h2>
+          <h2 class="text-lg font-bold text-slate-900">Neto vs. Alquiler e Inglés (EF EPI <span id="chartEpiYear">—</span>)</h2>
           <p class="text-xs text-slate-500 mt-0.5">Eje X: Alquiler 1 hab centro (€/mes) · Eje Y: Neto (€/año) · Burbuja: nivel de inglés.</p>
         </div>
         <div class="chart-container h-[340px] sm:h-[380px]">
@@ -181,12 +181,14 @@
           <h2 class="text-xl font-bold text-slate-900">Radiografía por Mercado</h2>
           <p class="text-sm text-slate-500">Haz clic en cualquier país para ver pros, contras, notas de mercado .NET y fuentes.</p>
         </div>
-        <span class="text-xs text-slate-500" id="housingFormulaHint">Gasto básico estimado + alquiler completo 1 hab centro</span>
+        <span class="text-xs text-slate-500" id="housingFormulaHint">—</span>
       </div>
       <div id="countryCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Populated by JS -->
       </div>
     </section>
+
+    <div id="dataLoadError" class="hidden rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800" role="alert"></div>
 
     <!-- INTERACTIVE SORTABLE TABLE -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -234,7 +236,7 @@
               <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-right" data-sort="tax">Impuesto <span class="sort-ind"></span></th>
               <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-right" data-sort="net">Neto Est. <span class="sort-ind"></span></th>
               <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-right" data-sort="rent">Alquiler 1h <span class="sort-ind"></span></th>
-              <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-center" data-sort="epiScore">EF EPI 2026 <span class="sort-ind"></span></th>
+              <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-center" data-sort="epiScore">EF EPI <span id="tableEpiYear">—</span> <span class="sort-ind"></span></th>
               <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900 select-none text-right" data-sort="saving">Ahorro Est. <span class="sort-ind"></span></th>
               <th class="py-3.5 px-4 text-center">UE</th>
             </tr>
@@ -254,32 +256,24 @@
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
             Nota metodológica y transparencia de fuentes
           </h3>
-          <p class="text-xs sm:text-sm leading-relaxed text-slate-400">
-            Esta infografía combina dos tipos de fuentes con naturalezas distintas: por un lado, <strong class="text-slate-200">informes y encuestas de referencia</strong> (Randstad Research 2027, EPA T3 2026 y EF English Proficiency Index 2026); por otro, <strong class="text-slate-200">agregadores de compensación y reclutadoras de mercado</strong> (Levels.fyi, Ravio, Morgan McKinley y referencias de ecosistema como Work in Lithuania). Los agregadores suelen reflejar compensación total (TC: base + bonus + equity) en empresas tecnológicas o multinacionales con sesgo al alza frente a pymes locales.
+          <p id="methodologyOverview" class="text-xs sm:text-sm leading-relaxed text-slate-400">
+            —
           </p>
           <p class="text-xs sm:text-sm leading-relaxed text-emerald-200/90 mt-3 bg-emerald-500/10 border border-emerald-400/30 rounded-xl p-3">
-            <strong>Recalibración 2026 completada (sin multiplicador -23%):</strong> Todos los mercados utilizan bandas brutas anuales en EUR recalibradas a la realidad de ofertas .NET en 2026. El interruptor <em>"Ver referencia previa sin calibrar"</em> muestra exclusivamente para auditoría las medianas/TC previas antes de la recalibración.
+            <strong>Recalibración <span id="calibrationYear">—</span> completada (sin multiplicador -23%):</strong> <span id="calibrationNote">—</span>
           </p>
           <p class="text-xs text-slate-400 mt-3 leading-relaxed">
-            <strong class="text-slate-200">Supuestos del cálculo de ahorro:</strong> El neto se obtiene aplicando el factor neto efectivo (<code>effNet</code>) indicado por país. En modo <em>"Piso 1 hab centro"</em> se descuenta el 100% del alquiler mensual indicado × 12 más gastos básicos estimados. En modo <em>"Ahorrador / piso a las afueras"</em> se asume un coste de vivienda ajustado (72% del alquiler de centro) y gastos contenidos (82% del gasto básico).
+            <strong class="text-slate-200">Supuestos del cálculo de ahorro:</strong> <span id="savingsMethodology">—</span>
           </p>
         </div>
         <div class="lg:col-span-5 bg-slate-800/70 rounded-xl p-4 border border-slate-700/70">
-          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">Fuentes citadas (2026)</div>
-          <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
-            <li><strong>España (recalibrada):</strong> Talent.com .NET ES, Tecnoempleo, ON3 Works, Globental · Randstad/EPA contexto</li>
-            <li><strong>Irlanda:</strong> Morgan McKinley (.NET Dublín) · Levels.fyi</li>
-            <li><strong>Países Bajos:</strong> Ravio P3 · Levels.fyi · EF EPI 2026</li>
-            <li><strong>Alemania:</strong> Ravio P3 · Levels.fyi · Blue Card IT 2026</li>
-            <li><strong>Suiza:</strong> Levels.fyi (CHF→EUR aprox.) · EF EPI 2026</li>
-            <li><strong>Reino Unido:</strong> Ravio P3 · Levels.fyi (GBP→EUR aprox.)</li>
-            <li><strong>Austria y Polonia:</strong> Levels.fyi · EF EPI 2026</li>
-            <li><strong>Contexto regional:</strong> Work in Lithuania</li>
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">Fuentes citadas (<span id="sourcesYear">—</span>)</div>
+          <ul id="generalSources" class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
           </ul>
         </div>
       </div>
       <div class="mt-6 pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
-        <span>Guía Europea para Desarrolladores .NET (2026) · Dashboard estático para GitHub Pages</span>
+        <span>Guía Europea para Desarrolladores .NET (<span id="footerCalibrationYear">—</span>) · Dashboard estático para GitHub Pages</span>
         <span>Todos los importes se muestran en EUR equivalentes estimados</span>
       </div>
     </footer>

@@ -15,241 +15,8 @@
       }
     }
 
-    // 1. CONSOLIDATED RECALIBRATED DATASET (2026) — Direct EUR gross/year bands (NO flat -23% multiplier)
-    const countriesData = [
-      {
-        id: 'es',
-        name: 'España',
-        flag: '🇪🇸',
-        hubs: 'Madrid / Barcelona',
-        isEU: true,
-        salaries: { junior: 25000, mid: 36500, senior: 52500 },
-        rawSalaries: { junior: 33500, mid: 50500, senior: 72000 },
-        salaryLabel: { junior: '22–28k €', mid: '32–41k €', senior: '46–59k €' },
-        rent: 1250,
-        basicMonthly: 720,
-        effNet: 0.73,
-        taxNote: '~27% retención/SS aprox. (neto ×0.73)',
-        epiScore: 539,
-        epiLabel: '539 (Moderado)',
-        epiCategory: 'moderado',
-        note: 'Mercado local competitivo en remoto; brecha marcada frente a hubs del norte.',
-        pros: [
-          'Excelente clima, calidad de vida y coste moderado fuera del centro.',
-          'Fácil acceso a equipos remotos y sin barrera idiomática para hispanohablantes.',
-          'Buen encaje para perfiles que priorizan entorno social y estabilidad.'
-        ],
-        cons: [
-          'Bandas locales contenidas frente a Suiza, Irlanda o Reino Unido.',
-          'El alquiler en Madrid/Barcelona sigue pesando en perfiles Junior/Mid.',
-          'Menor presencia de compensación en equity en pymes locales.'
-        ],
-        sources: 'Recalibración 2026 (Randstad Research 2027 contrastado con ofertas locales .NET) · EPA T3 2026.'
-      },
-      {
-        id: 'ch',
-        name: 'Suiza',
-        flag: '🇨🇭',
-        hubs: 'Zúrich / Berna',
-        isEU: false,
-        salaries: { junior: 82000, mid: 98000, senior: 118000 },
-        rawSalaries: { junior: 90000, mid: 115000, senior: 150000 },
-        salaryLabel: { junior: '75–89k €', mid: '90–106k €', senior: '108–128k €' },
-        rent: 2500,
-        basicMonthly: 1150,
-        effNet: 0.78,
-        taxNote: '~22% impuesto efectivo aprox. (neto ×0.78)',
-        epiScore: 557,
-        epiLabel: '557 (Alto)',
-        epiCategory: 'alto',
-        note: 'Líder en ahorro neto absoluto incluso tras calibrar TC inflados.',
-        pros: [
-          'Mayor capacidad de ahorro anual en todos los tramos de experiencia.',
-          'Fiscalidad muy favorable y estabilidad institucional.',
-          'Alta demanda en banca, seguros y plataformas críticas .NET.'
-        ],
-        cons: [
-          'Alquiler y servicios muy elevados; exige una búsqueda estricta de vivienda.',
-          'Fuera de la UE (permiso de trabajo/residencia requerido).',
-          'Idioma local (alemán/francés) ventajoso fuera de hubs internacionales.'
-        ],
-        sources: 'Recalibración 2026 (Levels.fyi base/TC ajustado a bandas reales CHF→EUR).'
-      },
-      {
-        id: 'de',
-        name: 'Alemania',
-        flag: '🇩🇪',
-        hubs: 'Berlín',
-        isEU: true,
-        salaries: { junior: 43000, mid: 62000, senior: 82000 },
-        rawSalaries: { junior: 56000, mid: 74100, senior: 88000 },
-        salaryLabel: { junior: '39–47k €', mid: '56–68k €', senior: '74–90k €' },
-        rent: 1150,
-        basicMonthly: 900,
-        effNet: 0.62,
-        taxNote: '~38% impuesto/SS aprox. (neto ×0.62)',
-        epiScore: 611,
-        epiLabel: '611 (Muy alto, #4)',
-        epiCategory: 'muy-alto',
-        note: 'Equilibrio sólido entre alquiler contenido y tejido industrial/enterprise.',
-        pros: [
-          'Alquiler de referencia (1.150 €/mes) mucho más manejable que Dublín o Londres.',
-          'Ecosistema amplio en automoción, SaaS B2B y arquitectura .NET.',
-          'Buen nivel de inglés en Berlín y marcos de movilidad UE.'
-        ],
-        cons: [
-          'Cuña fiscal y cotizaciones altas para solteros (neto ~62%).',
-          'Procesos de contratación y trámites administrativos lentos.',
-          'Mayor competencia en alemán para puestos fuera de startups.'
-        ],
-        sources: 'Recalibración 2026 (Ravio P3 / mercado Berlín .NET) · EF EPI 2026.'
-      },
-      {
-        id: 'ie',
-        name: 'Irlanda',
-        flag: '🇮🇪',
-        hubs: 'Dublín',
-        isEU: true,
-        salaries: { junior: 48000, mid: 65000, senior: 86000 },
-        rawSalaries: { junior: 52000, mid: 65000, senior: 83500 },
-        salaryLabel: { junior: '44–52k €', mid: '58–72k €', senior: '77–95k €' },
-        rent: 2150,
-        basicMonthly: 1000,
-        effNet: 0.67,
-        taxNote: '~33% impuesto/USC/PRSI aprox. (neto ×0.67)',
-        epiScore: 680,
-        epiLabel: 'Idioma nativo',
-        epiCategory: 'nativo',
-        note: 'Inglés nativo y multinacionales, pero vivienda muy tensionada.',
-        pros: [
-          'Sin barrera de idioma y fuerte presencia de sedes EMEA.',
-          'Bandas estables en servicios financieros y cloud .NET.',
-          'Acceso directo dentro de la UE.'
-        ],
-        cons: [
-          'Alquiler alto (2.150 €/mes) que reduce el margen de ahorro.',
-          'Oferta limitada y competitiva en alquileres de la zona centro.',
-          'Clima húmedo y variable.'
-        ],
-        sources: 'Recalibración 2026 (Morgan McKinley Dublín .NET contrastado con mercado).'
-      },
-      {
-        id: 'nl',
-        name: 'Países Bajos',
-        flag: '🇳🇱',
-        hubs: 'Ámsterdam',
-        isEU: true,
-        salaries: { junior: 46000, mid: 65000, senior: 85000 },
-        rawSalaries: { junior: 54000, mid: 73200, senior: 97500 },
-        salaryLabel: { junior: '42–50k €', mid: '59–71k €', senior: '77–93k €' },
-        rent: 2250,
-        basicMonthly: 960,
-        effNet: 0.66,
-        taxNote: '~34% impuesto/SS aprox. (neto ×0.66)',
-        epiScore: 609,
-        epiLabel: '609 (Muy alto, #5)',
-        epiCategory: 'muy-alto',
-        note: 'Cultura internacional y conciliación; vivienda como principal cuello de botella.',
-        pros: [
-          'Inglés excelente y entorno laboral muy internacional.',
-          'Fuerte demanda en fintech, logística y comercio electrónico.',
-          'Buena conectividad ferroviaria y ciclista.'
-        ],
-        cons: [
-          'Alquiler elevado (2.250 €/mes) que comprime el ahorro neto.',
-          'Cambios regulatorios en incentivos fiscales para expatriados.',
-          'Difícil acceso a vivienda en Ámsterdam.'
-        ],
-        sources: 'Recalibración 2026 (Ravio P3 / mercado Ámsterdam .NET) · EF EPI 2026.'
-      },
-      {
-        id: 'at',
-        name: 'Austria',
-        flag: '🇦🇹',
-        hubs: 'Viena',
-        isEU: true,
-        salaries: { junior: 40000, mid: 58000, senior: 76000 },
-        rawSalaries: { junior: 48000, mid: 64000, senior: 74000 },
-        salaryLabel: { junior: '36–44k €', mid: '52–64k €', senior: '69–83k €' },
-        rent: 1100,
-        basicMonthly: 820,
-        effNet: 0.64,
-        taxNote: '~36% impuesto/SS aprox. (neto ×0.64)',
-        epiScore: 613,
-        epiLabel: '613 (Muy alto, #2)',
-        epiCategory: 'muy-alto',
-        note: 'Coste de vivienda contenido y gran calidad urbana en Viena.',
-        pros: [
-          'Alquiler de 1.100 €/mes con excelente transporte y parques.',
-          'Nivel de inglés muy alto y estabilidad social.',
-          'Buena relación ahorro/bienestar para perfiles Mid y Senior.'
-        ],
-        cons: [
-          'Volumen de vacantes .NET menor que en Alemania o Reino Unido.',
-          'Fiscalidad progresiva exigente en tramos superiores.',
-          'Alemán útil para sectores públicos o tradicionales.'
-        ],
-        sources: 'Recalibración 2026 (mercado Viena .NET) · EF EPI 2026.'
-      },
-      {
-        id: 'uk',
-        name: 'Reino Unido',
-        flag: '🇬🇧',
-        hubs: 'Londres',
-        isEU: false,
-        salaries: { junior: 46000, mid: 68000, senior: 92000 },
-        rawSalaries: { junior: 58000, mid: 83000, senior: 114000 },
-        salaryLabel: { junior: '42–50k €', mid: '61–75k €', senior: '83–101k €' },
-        rent: 2550,
-        basicMonthly: 1020,
-        effNet: 0.69,
-        taxNote: '~31% impuesto/NI aprox. (neto ×0.69)',
-        epiScore: 680,
-        epiLabel: 'Idioma nativo',
-        epiCategory: 'nativo',
-        note: 'Profundidad de mercado .NET altísima, pero vivienda y visado penalizan.',
-        pros: [
-          'Mayor profundidad de ofertas .NET en banca, seguros y consultoría.',
-          'Inglés nativo y techos salariales altos en Senior.',
-          'Ecosistema de producto muy maduro.'
-        ],
-        cons: [
-          'Alquiler muy alto (2.550 €/mes) en Londres.',
-          'Fuera de la UE: requisitos de patrocinio/visado.',
-          'Coste de desplazamientos diarios elevado.'
-        ],
-        sources: 'Recalibración 2026 (Ravio P3 / mercado Londres GBP→EUR).'
-      },
-      {
-        id: 'pl',
-        name: 'Polonia',
-        flag: '🇵🇱',
-        hubs: 'Varsovia',
-        isEU: true,
-        salaries: { junior: 21000, mid: 36000, senior: 52000 },
-        rawSalaries: { junior: 34000, mid: 52000, senior: 64500 },
-        salaryLabel: { junior: '18–24k €', mid: '32–40k €', senior: '46–58k €' },
-        rent: 845,
-        basicMonthly: 640,
-        effNet: 0.68,
-        taxNote: '~32% ref. mixta / B2B variable (neto ×0.68)',
-        epiScore: 587,
-        epiLabel: '587 (Alto)',
-        epiCategory: 'alto',
-        note: 'Alquiler más bajo del panel; fuerte arbitraje en modelos remotos/B2B.',
-        pros: [
-          'Alquiler más bajo (845 €/mes) y gastos básicos contenidos.',
-          'Gran cantera de ingeniería y centros de servicios compartidos.',
-          'Buen potencial de ahorro si se captura compensación internacional.'
-        ],
-        cons: [
-          'Salarios locales moderados en tramos Junior y Mid.',
-          'Diferencias notables entre contrato laboral y B2B.',
-          'Clima invernal severo.'
-        ],
-        sources: 'Recalibración 2026 (mercado Varsovia .NET PLN→EUR) · EF EPI 2026.'
-      }
-    ];
+    let countriesData = [];
+    let appData = null;
 
     // 2. STATE
     let currentExp = 'mid';         // 'junior' | 'mid' | 'senior'
@@ -264,19 +31,25 @@
     // 3. HELPERS
     const fmtEur = (n) => new Intl.NumberFormat('es-ES', {
       style: 'currency',
-      currency: 'EUR',
+      currency: appData.metadata.currency,
       maximumFractionDigits: 0
     }).format(n);
+
+    function getHousingFormulaHint(profileKey) {
+      const profile = appData.metadata.housingProfiles[profileKey];
+      const locationHint = profile.locationHint ? ` · ${profile.locationHint}` : '';
+      const basicFactor = profile.basicFactor === 1 ? '' : ` (${Math.round(profile.basicFactor * 100)}%)`;
+      return `Cálculo: Neto − (Alquiler ${Math.round(profile.rentFactor * 100)}% × 12${locationHint}) − ${profile.basicExpenseLabel}${basicFactor}`;
+    }
 
     function computeMetrics(country) {
       const gross = country.salaries[currentExp];
       const rawGross = country.rawSalaries[currentExp];
       const net = Math.round(gross * country.effNet);
       const rawNet = Math.round(rawGross * country.effNet);
-      const rentFactor = currentHousing === 'solo' ? 1.0 : 0.72;
-      const basicFactor = currentHousing === 'solo' ? 1.0 : 0.82;
-      const annualRent = Math.round(country.rent * rentFactor * 12);
-      const annualBasic = Math.round(country.basicMonthly * basicFactor * 12);
+      const housingProfile = appData.metadata.housingProfiles[currentHousing];
+      const annualRent = Math.round(country.rent * housingProfile.rentFactor * 12);
+      const annualBasic = Math.round(country.basicMonthly * housingProfile.basicFactor * 12);
       const saving = net - annualRent - annualBasic;
       const rawSaving = rawNet - annualRent - annualBasic;
       return {
@@ -290,7 +63,7 @@
         annualBasic,
         saving,
         rawSaving,
-        displayRent: Math.round(country.rent * rentFactor)
+        displayRent: Math.round(country.rent * housingProfile.rentFactor)
       };
     }
 
@@ -314,13 +87,18 @@
 
     // 4. RENDER FUNCTIONS
     function updateAll() {
+      if (!appData) return;
+
       const enriched = countriesData.map(computeMetrics);
       const sortedBySaving = [...enriched].sort((a, b) => b.saving - a.saving);
 
       const expText = currentExp === 'junior' ? 'Junior' : currentExp === 'mid' ? 'Mid' : 'Senior';
-      const housingText = currentHousing === 'solo' ? '1 hab centro' : 'Ahorrador / piso a las afueras';
+      const housingText = appData.metadata.housingProfiles[currentHousing].label;
       document.getElementById('heroActiveProfile').textContent = `${expText} · ${housingText}`;
       document.getElementById('heroTopSaving').textContent = fmtEur(sortedBySaving[0].saving);
+      document.getElementById('marketCount').textContent = `${countriesData.length} países`;
+      document.getElementById('heroMarketCount').textContent = countriesData.length;
+      document.getElementById('averageMarketCount').textContent = countriesData.length;
 
       const avgGross = Math.round(enriched.reduce((s, c) => s + c.gross, 0) / enriched.length);
       document.getElementById('kpiAvgGross').textContent = fmtEur(avgGross);
@@ -332,10 +110,10 @@
       document.getElementById('kpiTopSaving').textContent = fmtEur(sortedBySaving[0].saving);
       document.getElementById('kpiTopSavingCountry').textContent = `${sortedBySaving[0].flag} ${sortedBySaving[0].name} (${sortedBySaving[0].hubs})`;
 
-      document.getElementById('housingFormulaHint').textContent =
-        currentHousing === 'solo'
-          ? 'Cálculo: Neto − (Alquiler 100% × 12) − Gastos básicos'
-          : 'Cálculo: Neto − (Alquiler 72% × 12 · afueras) − Gastos reducidos (82%)';
+      const lowestRent = countriesData.reduce((lowest, country) => country.rent < lowest.rent ? country : lowest);
+      document.getElementById('kpiLowRent').textContent = `${fmtEur(lowestRent.rent)}/mes`;
+      document.getElementById('kpiLowRentCountry').textContent = `${lowestRent.name} (${lowestRent.hubs}) · 1 hab centro`;
+      document.getElementById('housingFormulaHint').textContent = getHousingFormulaHint(currentHousing);
 
       renderSalaryChart(sortedBySaving);
       renderScatterChart(enriched);
@@ -521,7 +299,7 @@
       const grid = document.getElementById('countryCardsGrid');
       grid.innerHTML = data.map((c, idx) => {
         const savingColor = c.saving >= 18000 ? 'text-emerald-600' : c.saving >= 6000 ? 'text-amber-600' : 'text-rose-600';
-        const statusBadge = `<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Recalibrada 2026</span>`;
+        const statusBadge = `<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Recalibrada ${appData.metadata.calibrationYear}</span>`;
         const rankBadge = idx === 0
           ? `<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800 border border-amber-200">#1 Ahorro</span>`
           : `<span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-100 text-slate-500">#${idx + 1}</span>`;
@@ -575,6 +353,8 @@
     }
 
     function renderTable(data) {
+      if (!appData) return;
+
       const search = document.getElementById('searchInput').value.trim().toLowerCase();
       const euFilter = document.getElementById('euFilter').value;
       const langFilter = document.getElementById('langFilter').value;
@@ -619,10 +399,7 @@
 
       tbody.innerHTML = filtered.map(c => {
         const savingColor = c.saving >= 18000 ? 'text-emerald-600' : c.saving >= 6000 ? 'text-amber-600' : 'text-rose-600';
-        const statusChip = `<span class="inline-flex mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Recalibrada 2026</span>`;
-        const grossRefSub = c.recalibrated
-          ? `<div class="text-[11px] text-slate-500">${c.salaryLabel[currentExp]}</div>`
-          : `<div class="text-[11px] text-slate-400 ${showRawRef ? '' : 'line-through'}">Ref: ${fmtEur(c.rawGross)}</div>`;
+        const statusChip = `<span class="inline-flex mt-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Recalibrada ${appData.metadata.calibrationYear}</span>`;
         return `
           <tr onclick="openModal('${c.id}')" class="hover:bg-slate-50 cursor-pointer transition-colors">
             <td class="py-3.5 px-4">
@@ -660,13 +437,15 @@
 
     // 5. MODAL DETAIL
     function openModal(countryId) {
+      if (!appData) return;
+
       const base = countriesData.find(c => c.id === countryId);
       if (!base) return;
       const c = computeMetrics(base);
 
       document.getElementById('modalFlag').textContent = c.flag;
       document.getElementById('modalTitle').textContent = c.name;
-      document.getElementById('modalHub').textContent = `${c.hubs} · ${c.isEU ? 'Unión Europea' : 'Fuera de la UE'} · EF EPI 2026: ${c.epiLabel}`;
+      document.getElementById('modalHub').textContent = `${c.hubs} · ${c.isEU ? 'Unión Europea' : 'Fuera de la UE'} · EF EPI ${appData.metadata.epiYear}: ${c.epiLabel}`;
 
       const savingColor = c.saving >= 18000 ? 'text-emerald-600' : c.saving >= 6000 ? 'text-amber-600' : 'text-rose-600';
 
@@ -680,7 +459,7 @@
           <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
             <div class="text-xs text-emerald-700">Ahorro Anual Est.</div>
             <div class="text-lg font-extrabold ${savingColor} mt-0.5">${fmtEur(c.saving)}</div>
-            <div class="text-[11px] text-emerald-700/80 mt-0.5">${currentHousing === 'solo' ? '1 hab centro' : 'Ahorrador / piso a las afueras'}</div>
+            <div class="text-[11px] text-emerald-700/80 mt-0.5">${appData.metadata.housingProfiles[currentHousing].shortLabel}</div>
           </div>
         </div>
 
@@ -706,7 +485,7 @@
         </div>
 
         <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-4 space-y-2 text-xs">
-          <div class="font-bold text-amber-900 text-sm mb-1">Comparativa Antes / Después (-23% · ×0.77)</div>
+          <div class="font-bold text-amber-900 text-sm mb-1">Comparativa referencia / recalibrado</div>
           <div class="flex justify-between py-1 border-b border-amber-200/60">
             <span class="text-amber-800">Bruto anual (referencia → calibrado)</span>
             <span class="font-semibold text-amber-950">${fmtEur(c.rawGross)} → ${fmtEur(c.gross)}</span>
@@ -771,6 +550,119 @@
       document.body.style.overflow = '';
     }
 
+    async function loadDashboardData() {
+      const errorElement = document.getElementById('dataLoadError');
+      let data;
+
+      try {
+        const response = await fetch('data/countries.json');
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} al cargar data/countries.json`);
+        }
+        data = await response.json();
+
+        const metadata = data && data.metadata;
+        const countries = data && data.countries;
+        const requiredLevels = ['junior', 'mid', 'senior'];
+        const validMetadata = metadata &&
+          Number.isInteger(metadata.calibrationYear) &&
+          Number.isInteger(metadata.epiYear) &&
+          typeof metadata.currency === 'string' &&
+          /^[A-Z]{3}$/.test(metadata.currency) &&
+          metadata.housingProfiles &&
+          ['moderate', 'solo'].every(profile => {
+            const settings = metadata.housingProfiles[profile];
+            return settings &&
+              typeof settings.label === 'string' &&
+              typeof settings.shortLabel === 'string' &&
+              Number.isFinite(settings.rentFactor) &&
+              Number.isFinite(settings.basicFactor) &&
+              typeof settings.locationHint === 'string' &&
+              typeof settings.basicExpenseLabel === 'string';
+          }) &&
+          metadata.methodology &&
+          typeof metadata.methodology.overview === 'string' &&
+          typeof metadata.methodology.calibration === 'string' &&
+          metadata.methodology.savings &&
+          ['net', 'centerHousing', 'moderateHousing'].every(key => typeof metadata.methodology.savings[key] === 'string') &&
+          Array.isArray(metadata.generalSources) &&
+          metadata.generalSources.every(source =>
+            source &&
+            typeof source.label === 'string' &&
+            typeof source.text === 'string'
+          );
+        const validCountries = Array.isArray(countries) &&
+          countries.length > 0 &&
+          countries.every(country =>
+            country &&
+            typeof country.id === 'string' &&
+            typeof country.name === 'string' &&
+            typeof country.flag === 'string' &&
+            typeof country.hubs === 'string' &&
+            typeof country.isEU === 'boolean' &&
+            requiredLevels.every(level =>
+              Number.isFinite(country.salaries && country.salaries[level]) &&
+              Number.isFinite(country.rawSalaries && country.rawSalaries[level]) &&
+              typeof (country.salaryLabel && country.salaryLabel[level]) === 'string'
+            ) &&
+            Number.isFinite(country.rent) &&
+            Number.isFinite(country.basicMonthly) &&
+            Number.isFinite(country.effNet) &&
+            Number.isFinite(country.epiScore) &&
+            typeof country.epiLabel === 'string' &&
+            typeof country.epiCategory === 'string' &&
+            typeof country.taxNote === 'string' &&
+            typeof country.note === 'string' &&
+            Array.isArray(country.pros) &&
+            Array.isArray(country.cons) &&
+            typeof country.sources === 'string'
+          );
+
+        if (!validMetadata || !validCountries || new Set(countries.map(country => country.id)).size !== countries.length) {
+          throw new Error('El JSON de datos no tiene la estructura esperada.');
+        }
+      } catch (error) {
+        console.error('No se pudieron cargar los datos de la infografía.', error);
+        errorElement.textContent = 'No se pudieron cargar los datos de la infografía. Comprueba data/countries.json y vuelve a cargar la página.';
+        errorElement.classList.remove('hidden');
+        return;
+      }
+
+      appData = data;
+      countriesData = data.countries;
+      document.title = `Guía Europea para Desarrolladores .NET (${data.metadata.calibrationYear} — Recalibrada)`;
+      document.getElementById('heroEpiYear').textContent = data.metadata.epiYear;
+      document.getElementById('chartEpiYear').textContent = data.metadata.epiYear;
+      document.getElementById('tableEpiYear').textContent = data.metadata.epiYear;
+      document.getElementById('calibrationYear').textContent = data.metadata.calibrationYear;
+      document.getElementById('calibrationBadgeYear').textContent = data.metadata.calibrationYear;
+      document.getElementById('headingCalibrationYear').textContent = data.metadata.calibrationYear;
+      document.getElementById('sourcesYear').textContent = data.metadata.calibrationYear;
+      document.getElementById('footerCalibrationYear').textContent = data.metadata.calibrationYear;
+      document.getElementById('methodologyOverview').textContent = data.metadata.methodology.overview;
+      document.getElementById('calibrationNote').textContent = data.metadata.methodology.calibration;
+      const savingsText = data.metadata.methodology.savings;
+      const centerProfile = data.metadata.housingProfiles.solo;
+      const moderateProfile = data.metadata.housingProfiles.moderate;
+      document.getElementById('savingsMethodology').textContent =
+        `${savingsText.net} En modo «${centerProfile.label}» ${savingsText.centerHousing} (${Math.round(centerProfile.rentFactor * 100)}% del alquiler y ${Math.round(centerProfile.basicFactor * 100)}% de gastos básicos). En modo «${moderateProfile.label}» ${savingsText.moderateHousing} (${Math.round(moderateProfile.rentFactor * 100)}% del alquiler de centro y ${Math.round(moderateProfile.basicFactor * 100)}% del gasto básico).`;
+
+      document.querySelectorAll('[data-housing]').forEach(button => {
+        button.textContent = data.metadata.housingProfiles[button.dataset.housing].label;
+      });
+
+      const sourceList = document.getElementById('generalSources');
+      data.metadata.generalSources.forEach(source => {
+        const item = document.createElement('li');
+        const label = document.createElement('strong');
+        label.textContent = source.label;
+        item.append(label, ` ${source.text}`);
+        sourceList.appendChild(item);
+      });
+
+      updateAll();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.exp-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -817,5 +709,5 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeModal();
       });
-      updateAll();
+      loadDashboardData();
     });
